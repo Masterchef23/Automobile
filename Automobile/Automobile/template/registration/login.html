@@ -1,0 +1,25 @@
+{% extends 'common_page.html' %}
+{% block title%} login {% endblock%}
+
+{% block body_content %}
+
+<div>
+    <div class="row">
+        <div class="col-3"> </div>
+        <form method="post" class="mt-4">
+            {% csrf_token %}
+            {% load bootstrap %}
+            {{form|bootstrap}}
+            <div class="d-flex justify-content-center">
+                <input class="bc-white mt-4 ml-2 me-3 loginbutton" type= "submit"
+                value="login"><br>
+                <a href="{% url 'password_reset' %}">forget password</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<div class="col-3"></div>
+</div>
+{% endblock body_content %}
